@@ -91,7 +91,7 @@ export function normalizeBudgetAllocations(
   if (remainder !== 0) {
     let targetIndex = categories.findIndex((c) => c.id === 'contingency_buffer');
     if (targetIndex === -1) {
-      targetIndex = categories.length - 1;
+      targetIndex = Math.max(0, categories.length - 2);
     }
     categories[targetIndex].allocatedAmount += remainder;
   }

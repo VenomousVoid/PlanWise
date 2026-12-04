@@ -58,7 +58,7 @@ export function evaluateEventRisks(event: Event, currentDateStr?: string): RiskA
     const categoryVendors = event.vendors.filter((v) => v.category === catId);
     const hasBookedVendor = categoryVendors.some((v) => v.status === 'booked' || v.status === 'paid');
 
-    if (!hasBookedVendor && daysLeft <= 60) {
+    if (!hasBookedVendor && daysLeft < 60) {
       risks.push({
         id: `risk-unconfirmed-${catId}`,
         ruleId: 'RULE_UNCONFIRMED_KEY_VENDOR',

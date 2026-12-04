@@ -75,7 +75,7 @@ export function generateTimelineSchedule(
     if (isShortNotice) {
       // Compress schedule proportionally to fit within available window
       const factor = Math.min(1, totalDaysRemaining / 30);
-      daysBefore = Math.max(1, Math.min(totalDaysRemaining - 1, Math.round(m.compressedDaysBefore * factor)));
+      daysBefore = Math.max(1, Math.min(totalDaysRemaining - 1, Math.floor(m.compressedDaysBefore * factor)));
       // On short notice, any high task becomes urgent
       if (priority === 'high') {
         priority = 'urgent';

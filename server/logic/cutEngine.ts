@@ -12,7 +12,7 @@ export function calculateBudgetCut(
   options: CutOptions
 ): Omit<CutScenarioResult, 'tradeOffExplanation' | 'alternativeSuggestions' | 'isAiGenerated' | 'modelUsed'> {
   const percentage = Math.min(50, Math.max(1, Math.round(options.percentage)));
-  const totalSaved = Math.round((originalTotalBudget * percentage) / 100);
+  const totalSaved = Math.floor((originalTotalBudget * percentage) / 100);
   const newTotalBudget = originalTotalBudget - totalSaved;
 
   const originalPerGuestCost = Math.round(originalTotalBudget / Math.max(1, options.guestCount));

@@ -83,7 +83,7 @@ export function calculateGuestMetrics(
 
   // Active head requirement: If there are confirmed guests, project catering based on confirmed + 50% of maybes + 25% of pendings, or expected count
   const effectiveProjectedAttendees = confirmedWithPlusOnes > 0
-    ? Math.max(confirmedWithPlusOnes, Math.round(confirmedWithPlusOnes + maybeGuests * 0.5 + pendingGuests * 0.25))
+    ? Math.max(confirmedWithPlusOnes, Math.round(confirmedWithPlusOnes + maybeGuests * 0.5 + pendingGuests * 0.5))
     : basePlannedCount;
 
   const adjustedCateringRequirement = Math.round(cateringPerHeadEstimate * effectiveProjectedAttendees);
